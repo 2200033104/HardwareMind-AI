@@ -4,75 +4,571 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
 <title>HardwareMind AI | Linux Hardware Assistant</title>
+<meta name="description" content="An AI-powered Linux hardware Q&A assistant with safe system inspection and grounded answers.">
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#090e19;color:#edf3ff;font-family:Arial,sans-serif}
-nav{padding:24px 8%;display:flex;justify-content:space-between;border-bottom:1px solid #263247}
-.logo{font-size:21px;font-weight:bold;color:#76e5c0}
-nav a,.links a{color:#b9c9dc;text-decoration:none;margin-left:20px}
-.hero{max-width:1050px;margin:100px auto;padding:20px}
-.tag{color:#76e5c0;letter-spacing:2px;font-size:13px}
-h1{font-size:clamp(40px,7vw,68px);margin:20px 0}
-h1 span{color:#76e5c0}
-p{color:#aabbd0;line-height:1.8;font-size:17px}
-.actions{margin-top:32px;display:flex;gap:15px;flex-wrap:wrap}
-.btn{padding:15px 23px;border-radius:9px;text-decoration:none;font-weight:bold}
-.primary{background:#76e5c0;color:#07121a}
-.secondary{border:1px solid #53647c;color:white}
-section{max-width:1050px;margin:60px auto;padding:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.card{background:#111c2d;border:1px solid #27364d;border-radius:13px;padding:23px}
-.card h3{color:#76e5c0}
-footer{text-align:center;padding:35px;color:#8293aa;border-top:1px solid #263247}
+:root {
+  --bg:#080d18;
+  --panel:#111e30;
+  --line:#263b53;
+  --text:#edf4ff;
+  --muted:#9aabc1;
+  --mint:#74e4c1;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:radial-gradient(ellipse at 80% 0%,#18334b 0%,transparent 35%),var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+}
+a {text-decoration:none;color:inherit}
+.container {width:min(1120px,92%);margin:auto}
+header {
+  position:sticky;top:0;z-index:10;
+  background:#080d18ed;
+  border-bottom:1px solid #ffffff15;
+  backdrop-filter:blur(15px);
+}
+nav {
+  min-height:72px;display:flex;
+  align-items:center;justify-content:space-between;
+}
+.logo {font-size:21px;font-weight:800}
+.logo span {color:var(--mint)}
+.navlinks {display:flex;gap:24px;align-items:center}
+.navlinks a {color:var(--muted);font-size:13px}
+.navlinks a:hover {color:var(--mint)}
+.hero {
+  padding:95px 0 65px;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:50px;
+}
+.tag {
+  color:var(--mint);font-size:11px;
+  font-weight:800;letter-spacing:2px;
+}
+h1 {
+  font-size:clamp(42px,6vw,68px);
+  line-height:1.05;letter-spacing:-3px;
+  margin:20px 0;
+}
+h1 span {color:var(--mint)}
+.description {
+  color:var(--muted);font-size:17px;
+  line-height:1.8;max-width:540px;
+}
+.buttons {display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
+.btn {
+  padding:13px 19px;border-radius:10px;
+  font-weight:700;font-size:13px;
+  display:inline-block;transition:.2s;
+}
+.btn:hover {transform:translateY(-2px)}
+.primary {background:var(--mint);color:#07131b}
+.secondary {border:1px solid #40536b;color:white}
+.note {color:#8295ad;font-size:11px;margin-top:17px}
+
+/* Dashboard preview */
+.dashboard {
+  background:linear-gradient(145deg,#14243a,#0c1422);
+  border:1px solid #30445d;
+  border-radius:20px;padding:19px;
+  box-shadow:0 25px 70px #0007;
+}
+.window {
+  display:flex;justify-content:space-between;
+  padding-bottom:15px;border-bottom:1px solid #ffffff18;
+  color:#9db0c8;font-size:11px;
+}
+.status {color:var(--mint)}
+.dash-title {
+  display:flex;justify-content:space-between;
+  align-items:center;margin:18px 0 13px;
+}
+.sample {
+  color:#f3c779;font-size:9px;
+  border:1px solid #f3c77966;
+  padding:5px 8px;border-radius:5px;
+}
+.metrics {
+  display:grid;grid-template-columns:1fr 1fr;gap:11px;
+}
+.metric {
+  background:#0a1321;border:1px solid #263a52;
+  padding:14px;border-radius:12px;
+}
+.metric label {font-size:10px;color:#91a5bf}
+.metric strong {display:block;font-size:24px;margin:8px 0}
+.metric small {color:#7f94ad;font-size:10px}
+.progress {
+  height:5px;background:#26364b;
+  border-radius:10px;margin-top:12px;
+}
+.progress div {
+  height:100%;background:var(--mint);
+  border-radius:10px;
+}
+.chat-preview {
+  margin-top:13px;background:#0a1321;
+  border:1px solid #263a52;
+  border-radius:12px;padding:13px;
+}
+.chat-preview h4 {color:var(--mint);font-size:11px;margin:0 0 9px}
+.bubble {
+  padding:9px 11px;border-radius:9px;
+  font-size:11px;margin:7px 0;
+}
+.question {background:#20344b;margin-left:25px}
+.answer {background:#14263a;color:#d4e2f0;margin-right:20px}
+.sample-note {font-size:9px;color:#8295ad;margin-top:13px}
+
+/* Sections */
+section {padding:65px 0}
+.section-tag {
+  color:var(--mint);font-size:11px;
+  font-weight:bold;letter-spacing:2px;
+}
+h2 {font-size:34px;letter-spacing:-1px;margin:10px 0}
+.section-intro {color:var(--muted);line-height:1.7;max-width:650px}
+.grid {
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:15px;margin-top:27px;
+}
+.card {
+  background:linear-gradient(145deg,#111e30,#0c1421);
+  border:1px solid var(--line);
+  border-radius:14px;padding:21px;
+}
+.card .icon {font-size:25px}
+.card h3 {font-size:16px;margin:13px 0 7px}
+.card p {font-size:12px;color:var(--muted);line-height:1.7;margin:0}
+
+/* Interactive demo */
+.demo-layout {
+  display:grid;grid-template-columns:.8fr 1.2fr;
+  gap:18px;margin-top:25px;
+}
+.demo-panel {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;padding:21px;
+}
+.demo-panel p {font-size:13px;color:var(--muted);line-height:1.7}
+.prompt {
+  display:block;width:100%;text-align:left;
+  margin-top:9px;padding:12px;
+  background:#0a1423;border:1px solid #30445c;
+  color:#d9e6f5;border-radius:9px;
+  cursor:pointer;font-size:12px;
+}
+.prompt:hover {border-color:var(--mint);color:var(--mint)}
+.messages {
+  min-height:200px;max-height:280px;
+  overflow-y:auto;display:flex;
+  flex-direction:column;gap:10px;
+  padding:15px 0;
+}
+.message {
+  max-width:90%;padding:11px 13px;
+  border-radius:10px;font-size:12px;line-height:1.6;
+}
+.ai {background:#14263a;color:#dce8f6;align-self:flex-start}
+.user {background:#203b50;align-self:flex-end}
+.chat-input {
+  display:flex;gap:8px;border-top:1px solid #ffffff18;
+  padding-top:14px;
+}
+.chat-input input {
+  flex:1;min-width:0;padding:12px;
+  background:#080f1c;border:1px solid #30445c;
+  color:white;border-radius:8px;outline:none;
+}
+.chat-input button {
+  border:0;border-radius:8px;
+  padding:0 17px;background:var(--mint);
+  color:#07131b;font-weight:bold;cursor:pointer;
+}
+.disclaimer {font-size:10px;color:#8194ac;margin-top:12px}
+
+/* Architecture and safety */
+.architecture {
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:10px;margin-top:27px;
+}
+.step {
+  text-align:center;background:var(--panel);
+  border:1px solid var(--line);
+  padding:19px 10px;border-radius:12px;
+}
+.step b {display:block;font-size:12px;margin:8px 0}
+.step small {font-size:10px;color:var(--muted)}
+.step span {font-size:22px;color:var(--mint)}
+.safety-grid {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:14px;margin-top:25px;
+}
+.safety {
+  background:var(--panel);
+  border-left:2px solid var(--mint);
+  padding:18px;border-radius:0 10px 10px 0;
+}
+.safety b {font-size:13px}
+.safety p {font-size:11px;color:var(--muted);line-height:1.6}
+
+.cta {
+  background:linear-gradient(110deg,#102b35,#14213a);
+  border:1px solid #31565a;
+  border-radius:18px;padding:35px;
+  display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.cta p {color:var(--muted);font-size:13px}
+footer {
+  margin-top:65px;padding:28px 0;
+  border-top:1px solid #ffffff18;
+  color:#8194ac;font-size:11px;
+}
+.footer-inner {display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+
+@media(max-width:850px) {
+  .hero {grid-template-columns:1fr;padding-top:60px}
+  .grid {grid-template-columns:repeat(2,1fr)}
+  .demo-layout {grid-template-columns:1fr}
+  .architecture {grid-template-columns:1fr}
+  .step {display:flex;align-items:center;text-align:left;gap:13px}
+  .safety-grid {grid-template-columns:1fr 1fr}
+}
+@media(max-width:550px) {
+  .navlinks a:not(:last-child) {display:none}
+  .hero {gap:30px}
+  .grid,.safety-grid {grid-template-columns:1fr 1fr}
+  .cta {align-items:flex-start;flex-direction:column}
+  h1 {letter-spacing:-2px}
+}
 </style>
 </head>
+
 <body>
-<nav>
-<div class="logo">🧠 HardwareMind AI</div>
-<div class="links">
-<a href="#features">Features</a>
-<a href="https://github.com/2200033104/HardwareMind-AI">GitHub</a>
-</div>
+
+<header>
+<nav class="container">
+  <a class="logo" href="#">⌘ Hardware<span>Mind AI</span></a>
+  <div class="navlinks">
+    <a href="#features">Features</a>
+    <a href="#demo">Live Demo</a>
+    <a href="#architecture">Architecture</a>
+    <a href="https://github.com/2200033104/HardwareMind-AI" target="_blank">GitHub ↗</a>
+  </div>
 </nav>
+</header>
 
-<div class="hero">
-<div class="tag">AI ENGINEERING PROJECT · LINUX</div>
-<h1>Understand your laptop.<br><span>Just ask.</span></h1>
-<p>
-HardwareMind AI is a local-first hardware Q&A assistant
-that answers natural-language questions about Linux laptops
-using verified system information and safe tool execution.
-</p>
-<div class="actions">
-<a class="btn primary" href="https://2200033104.github.io/HardwareMind-AI/">Launch HardwareMind AI ↗</a>
-<a class="btn secondary" href="https://github.com/2200033104/HardwareMind-AI">Explore GitHub</a>
-</div>
+<main>
+
+<!-- HERO -->
+<div class="container hero">
+  <div>
+    <div class="tag">● AI-POWERED LINUX HARDWARE ASSISTANT</div>
+    <h1>Your hardware.<br><span>Understood.</span></h1>
+    <p class="description">
+      Ask everyday questions about your Linux laptop.
+      HardwareMind AI uses predefined, read-only system
+      inspection tools to turn hardware information into
+      clear, understandable answers.
+    </p>
+    <div class="buttons">
+      <a class="btn primary" href="#demo">Explore Interactive Demo ↗</a>
+      <a class="btn secondary"
+         href="https://github.com/2200033104/HardwareMind-AI"
+         target="_blank">View Source Code</a>
+    </div>
+    <div class="note">
+      Local-first design · Safe tool execution · Evidence-based answers
+    </div>
+  </div>
+
+  <!-- DASHBOARD PREVIEW -->
+  <div class="dashboard">
+    <div class="window">
+      <span>● &nbsp; hardwaremind — system overview</span>
+      <span class="status">● DEMO</span>
+    </div>
+    <div class="dash-title">
+      <b>Hardware Overview</b>
+      <span class="sample">ILLUSTRATIVE DATA</span>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <label>⚙ CPU</label>
+        <strong>8 Cores</strong>
+        <small>Example processor configuration</small>
+        <div class="progress"><div style="width:68%"></div></div>
+      </div>
+      <div class="metric">
+        <label>▤ MEMORY</label>
+        <strong>16 GB</strong>
+        <small>Example installed memory</small>
+        <div class="progress"><div style="width:54%"></div></div>
+      </div>
+      <div class="metric">
+        <label>▣ STORAGE</label>
+        <strong>512 GB</strong>
+        <small>Example primary drive</small>
+        <div class="progress"><div style="width:72%"></div></div>
+      </div>
+      <div class="metric">
+        <label>▧ GRAPHICS</label>
+        <strong>Detected</strong>
+        <small>Example graphics controller</small>
+        <div class="progress"><div style="width:45%"></div></div>
+      </div>
+    </div>
+
+    <div class="chat-preview">
+      <h4>✦ HARDWAREMIND ASSISTANT</h4>
+      <div class="bubble question">How much memory is installed?</div>
+      <div class="bubble answer">
+        The illustrative system reports 16 GB of memory.
+        This is sample data, not a reading from your device.
+      </div>
+    </div>
+    <div class="sample-note">
+      Preview only — no live hardware telemetry is collected.
+    </div>
+  </div>
 </div>
 
-<section id="features">
-<h2>What can HardwareMind AI inspect?</h2>
-<div class="grid">
-<div class="card"><h3>⚙️ CPU</h3><p>Processor model, architecture, cores and threads.</p></div>
-<div class="card"><h3>💾 Memory</h3><p>RAM capacity, used memory and available memory.</p></div>
-<div class="card"><h3>🗄️ Storage</h3><p>Disk size, model, transport and SSD/HDD estimates.</p></div>
-<div class="card"><h3>🎮 GPU</h3><p>Graphics and display controller information.</p></div>
-</div>
+<!-- FEATURES -->
+<section class="container" id="features">
+  <div class="section-tag">CAPABILITIES</div>
+  <h2>One assistant. Your whole system.</h2>
+  <p class="section-intro">
+    Explore the hardware categories the Linux application
+    is designed to inspect.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="icon">⚙️</div>
+      <h3>Processor</h3>
+      <p>CPU model, architecture, core count, thread count and frequency.</p>
+    </div>
+    <div class="card">
+      <div class="icon">▤</div>
+      <h3>Memory</h3>
+      <p>Total, used and available RAM with device details when accessible.</p>
+    </div>
+    <div class="card">
+      <div class="icon">▣</div>
+      <h3>Storage</h3>
+      <p>Block devices, disk capacity, model and transport information.</p>
+    </div>
+    <div class="card">
+      <div class="icon">▧</div>
+      <h3>Graphics</h3>
+      <p>Detected display and graphics controllers from hardware listings.</p>
+    </div>
+  </div>
 </section>
 
-<section>
-<h2>Built with safety at its core</h2>
-<div class="grid">
-<div class="card"><h3>Allow-listed tools</h3><p>Only predefined inspection operations can be selected.</p></div>
-<div class="card"><h3>No arbitrary shell</h3><p>Fixed commands run with shell=False and timeouts.</p></div>
-<div class="card"><h3>Verified answers</h3><p>Responses are grounded in collected system facts.</p></div>
-<div class="card"><h3>Local-first AI</h3><p>Optional local Ollama integration; no external LLM API required.</p></div>
-</div>
+<!-- INTERACTIVE CHAT DEMO -->
+<section class="container" id="demo">
+  <div class="section-tag">INTERACTIVE PREVIEW</div>
+  <h2>Ask a hardware question.</h2>
+  <p class="section-intro">
+    Try the assistant experience using clearly labelled sample facts.
+    This browser demonstration does not execute Linux commands
+    or inspect your laptop.
+  </p>
+
+  <div class="demo-layout">
+    <div class="demo-panel">
+      <h3>Try asking</h3>
+      <p>Select a suggested question to explore the assistant.</p>
+      <button class="prompt" data-question="How many CPU cores does this sample system have?">
+        How many CPU cores are available?
+      </button>
+      <button class="prompt" data-question="How much RAM is installed?">
+        How much RAM is installed?
+      </button>
+      <button class="prompt" data-question="Tell me about storage.">
+        Tell me about storage.
+      </button>
+      <button class="prompt" data-question="How does the assistant stay safe?">
+        How does the assistant stay safe?
+      </button>
+      <button class="prompt" data-question="What if a hardware detail is unavailable?">
+        What if a detail is unavailable?
+      </button>
+    </div>
+
+    <div class="demo-panel">
+      <div style="display:flex;justify-content:space-between;gap:10px">
+        <b>✦ HardwareMind AI</b>
+        <span style="color:var(--mint);font-size:10px">● SAMPLE MODE</span>
+      </div>
+      <div class="messages" id="messages" aria-live="polite">
+        <div class="message ai">
+          Hello! I'm the HardwareMind AI preview.
+          Ask me about CPU, memory, storage, graphics or safety.
+        </div>
+      </div>
+      <form class="chat-input" id="chatForm">
+        <input id="question" placeholder="Ask about CPU, RAM, storage..." autocomplete="off">
+        <button type="submit">Ask ↗</button>
+      </form>
+      <div class="disclaimer">
+        Demo answers use sample information only.
+        Run the Python application on Linux for real system inspection.
+      </div>
+    </div>
+  </div>
 </section>
+
+<!-- ARCHITECTURE -->
+<section class="container" id="architecture">
+  <div class="section-tag">SYSTEM ARCHITECTURE</div>
+  <h2>From natural language to verified facts.</h2>
+  <p class="section-intro">
+    The application separates hardware inspection from
+    answer generation to keep the workflow controlled.
+  </p>
+
+  <div class="architecture">
+    <div class="step"><span>💬</span><div><b>1. User question</b><small>Natural-language request</small></div></div>
+    <div class="step"><span>✦</span><div><b>2. Agent / Router</b><small>Selects an allowed inspection</small></div></div>
+    <div class="step"><span>⌘</span><div><b>3. Safe tools</b><small>Fixed read-only commands</small></div></div>
+    <div class="step"><span>▤</span><div><b>4. Structured facts</b><small>Parsed system output</small></div></div>
+    <div class="step"><span>✓</span><div><b>5. Grounded answer</b><small>Explain facts and gaps</small></div></div>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section class="container">
+  <div class="section-tag">SAFETY BY DESIGN</div>
+  <h2>Useful answers. Controlled access.</h2>
+  <div class="safety-grid">
+    <div class="safety">
+      <b>Allow-listed commands</b>
+      <p>Only predefined inspection commands are available to the tool layer.</p>
+    </div>
+    <div class="safety">
+      <b>No arbitrary shell execution</b>
+      <p>Commands use fixed arguments and shell=False.</p>
+    </div>
+    <div class="safety">
+      <b>Execution timeouts</b>
+      <p>Inspection operations have bounded execution time.</p>
+    </div>
+    <div class="safety">
+      <b>No silent privilege escalation</b>
+      <p>The prototype does not automatically invoke sudo.</p>
+    </div>
+    <div class="safety">
+      <b>Evidence-based responses</b>
+      <p>Unavailable information should be reported, not invented.</p>
+    </div>
+    <div class="safety">
+      <b>Local model option</b>
+      <p>Optional Ollama integration supports local inference when run locally.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT LINK -->
+<section class="container">
+  <div class="cta">
+    <div>
+      <h2>Explore the project.</h2>
+      <p>Review source code, setup instructions and implementation details.</p>
+    </div>
+    <a class="btn primary"
+       href="https://github.com/2200033104/HardwareMind-AI"
+       target="_blank">Open GitHub Repository ↗</a>
+  </div>
+</section>
+
+</main>
 
 <footer>
-HardwareMind AI · AI Engineering Assignment Prototype<br>
-<a href="https://github.com/2200033104/HardwareMind-AI" style="color:#76e5c0">View source code on GitHub</a>
+  <div class="container footer-inner">
+    <span>© 2026 HardwareMind AI · AI Engineering Project</span>
+    <span>Linux Hardware Q&A Assistant · Prototype Showcase</span>
+  </div>
 </footer>
+
+<script>
+const messages = document.getElementById("messages");
+
+const responses = [
+  {
+    keys:["cpu","core","processor","thread"],
+    answer:"The illustrative system reports 8 CPU cores. The live Linux application is designed to retrieve processor details from system information. This is sample data, not a reading from your laptop."
+  },
+  {
+    keys:["ram","memory"],
+    answer:"The illustrative system shows 16 GB of installed memory. Actual available memory and device details must be collected from the Linux host. This preview does not inspect your device."
+  },
+  {
+    keys:["storage","disk","ssd","hdd"],
+    answer:"The sample dashboard shows a 512 GB primary drive. The Linux application is designed to inspect block-device capacity, model and transport when exposed by the operating system."
+  },
+  {
+    keys:["gpu","graphics","display"],
+    answer:"The preview indicates a graphics controller is detected, but does not verify a specific GPU model. The live application uses hardware listings to identify available graphics controllers."
+  },
+  {
+    keys:["safe","security","command","sudo"],
+    answer:"The design uses predefined inspection commands, fixed arguments, shell=False and execution timeouts. It does not silently escalate privileges or run arbitrary commands."
+  },
+  {
+    keys:["unavailable","unknown","missing","detail"],
+    answer:"HardwareMind AI should report when information is unavailable rather than inventing an answer. Some details may require tools or permissions unavailable to an ordinary user."
+  }
+];
+
+function addMessage(text,type) {
+  const div=document.createElement("div");
+  div.className="message "+type;
+  div.textContent=text;
+  messages.appendChild(div);
+  messages.scrollTop=messages.scrollHeight;
+}
+
+function askQuestion(question) {
+  const q=question.trim();
+  if(!q)return;
+
+  addMessage(q,"user");
+  const lower=q.toLowerCase();
+  const found=responses.find(item =>
+    item.keys.some(key=>lower.includes(key))
+  );
+
+  const answer=found
+    ?found.answer
+    :"I can demonstrate CPU, memory, storage, graphics and safe-inspection concepts in this preview. Try asking about one of these topics. All displayed values are illustrative sample data.";
+
+  addMessage(answer,"ai");
+}
+
+document.getElementById("chatForm").addEventListener("submit",function(event){
+  event.preventDefault();
+  const input=document.getElementById("question");
+  askQuestion(input.value);
+  input.value="";
+});
+
+document.querySelectorAll(".prompt").forEach(button=>{
+  button.addEventListener("click",()=>{
+    askQuestion(button.dataset.question);
+  });
+});
+</script>
+
 </body>
 </html>
