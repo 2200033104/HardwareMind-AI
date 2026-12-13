@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HardwareMind AI | Linux Hardware Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090e19;color:#edf3ff;font-family:Arial,sans-serif}
+nav{padding:24px 8%;display:flex;justify-content:space-between;border-bottom:1px solid #263247}
+.logo{font-size:21px;font-weight:bold;color:#76e5c0}
+nav a,.links a{color:#b9c9dc;text-decoration:none;margin-left:20px}
+.hero{max-width:1050px;margin:100px auto;padding:20px}
+.tag{color:#76e5c0;letter-spacing:2px;font-size:13px}
+h1{font-size:clamp(40px,7vw,68px);margin:20px 0}
+h1 span{color:#76e5c0}
+p{color:#aabbd0;line-height:1.8;font-size:17px}
+.actions{margin-top:32px;display:flex;gap:15px;flex-wrap:wrap}
+.btn{padding:15px 23px;border-radius:9px;text-decoration:none;font-weight:bold}
+.primary{background:#76e5c0;color:#07121a}
+.secondary{border:1px solid #53647c;color:white}
+section{max-width:1050px;margin:60px auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:#111c2d;border:1px solid #27364d;border-radius:13px;padding:23px}
+.card h3{color:#76e5c0}
+footer{text-align:center;padding:35px;color:#8293aa;border-top:1px solid #263247}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo">🧠 HardwareMind AI</div>
+<div class="links">
+<a href="#features">Features</a>
+<a href="https://github.com/2200033104/HardwareMind-AI">GitHub</a>
+</div>
+</nav>
+
+<div class="hero">
+<div class="tag">AI ENGINEERING PROJECT · LINUX</div>
+<h1>Understand your laptop.<br><span>Just ask.</span></h1>
+<p>
+HardwareMind AI is a local-first hardware Q&A assistant
+that answers natural-language questions about Linux laptops
+using verified system information and safe tool execution.
+</p>
+<div class="actions">
+<a class="btn primary" href="YOUR_STREAMLIT_APP_URL">Launch HardwareMind AI ↗</a>
+<a class="btn secondary" href="https://github.com/2200033104/HardwareMind-AI">Explore GitHub</a>
+</div>
+</div>
+
+<section id="features">
+<h2>What can HardwareMind AI inspect?</h2>
+<div class="grid">
+<div class="card"><h3>⚙️ CPU</h3><p>Processor model, architecture, cores and threads.</p></div>
+<div class="card"><h3>💾 Memory</h3><p>RAM capacity, used memory and available memory.</p></div>
+<div class="card"><h3>🗄️ Storage</h3><p>Disk size, model, transport and SSD/HDD estimates.</p></div>
+<div class="card"><h3>🎮 GPU</h3><p>Graphics and display controller information.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Built with safety at its core</h2>
+<div class="grid">
+<div class="card"><h3>Allow-listed tools</h3><p>Only predefined inspection operations can be selected.</p></div>
+<div class="card"><h3>No arbitrary shell</h3><p>Fixed commands run with shell=False and timeouts.</p></div>
+<div class="card"><h3>Verified answers</h3><p>Responses are grounded in collected system facts.</p></div>
+<div class="card"><h3>Local-first AI</h3><p>Optional local Ollama integration; no external LLM API required.</p></div>
+</div>
+</section>
+
+<footer>
+HardwareMind AI · AI Engineering Assignment Prototype<br>
+<a href="https://github.com/2200033104/HardwareMind-AI" style="color:#76e5c0">View source code on GitHub</a>
+</footer>
+</body>
+</html>
